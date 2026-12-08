@@ -124,6 +124,26 @@ Before running the application, you need to modify the following:
    Replace `/path/to/your/uv` with the actual path to your uv executable. **You can use `which uv` to get the path**.
    Replace `/path/to/your/project/mcp_servers` with the absolute path to the mcp_servers directory in your project. (For **Windows** users, you can take a look at the example in the [Troubleshooting](#troubleshooting) section)
 
+   The config also includes an optional remote server, **Floo** (https://api.getfloo.com/mcp). Floo lets you build and run production web apps with your agent: hosting, Postgres, auth, scheduled jobs and storage, managed through MCP, with tools such as `list_apps`, `create_app`, `plan_deploy`, `get_logs` and `set_env_var`. This chatbot's client only speaks stdio, so the entry bridges to Floo's remote Streamable HTTP server through [`mcp-remote`](https://www.npmjs.com/package/mcp-remote):
+
+   ```json
+   "floo": {
+       "command": "npx",
+       "args": [
+           "-y",
+           "mcp-remote",
+           "https://api.getfloo.com/mcp",
+           "--header",
+           "Authorization: Bearer ${FLOO_KEY}"
+       ],
+       "env": {
+           "FLOO_KEY": "your_floo_api_key_here"
+       }
+   }
+   ```
+
+   Replace `your_floo_api_key_here` with your Floo API key (or set `FLOO_KEY` in your environment and remove the placeholder), then ask the chatbot to, for example, list your Floo apps or deploy a new one. Remove the `floo` entry if you do not want to use Floo. See the [Floo MCP guide](https://getfloo.com/docs/guides/mcp) for details.
+
 2. **Environment Variables**:
    Make sure to set proper paths in your `.env` file:
 

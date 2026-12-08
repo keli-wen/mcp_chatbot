@@ -8,6 +8,19 @@
                 "run",
                 "markdown_processor.py"
             ]
+        },
+        "floo": {
+            "command": "npx",
+            "args": [
+                "-y",
+                "mcp-remote",
+                "https://api.getfloo.com/mcp",
+                "--header",
+                "Authorization: Bearer ${FLOO_KEY}"
+            ],
+            "env": {
+                "FLOO_KEY": "your_floo_api_key_here"
+            }
         }
     }
 }
